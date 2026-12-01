@@ -1,6 +1,6 @@
 /**
- * EXPRESO ANDINO - LÓGICA DE NEGOCIO PREMIUM (V6.0 COMPLETA)
- * Mantiene todos los datos de viaje detallados, terminales, servicios y soporta moneda/idioma.
+ * EXPRESO ANDINO - LÓGICA DE NEGOCIO PREMIUM (V6.1)
+ * Incluye módulo QA para visualizar los casos de prueba del administrador en la web.
  */
 
 function generarFechaOffset(diasOffset, horaString) {
@@ -45,13 +45,13 @@ const initialClientTrips = [
 
 let clientTrips = initialClientTrips;
 try {
-  const stored = localStorage.getItem('ea_client_trips_v12'); 
+  const stored = localStorage.getItem('ea_client_trips_v13'); 
   if (stored) clientTrips = JSON.parse(stored);
 } catch (e) {
   console.error("LocalStorage error", e);
 }
 
-let purchasedTickets = JSON.parse(localStorage.getItem('ea_tickets_v12')) || [];
+let purchasedTickets = JSON.parse(localStorage.getItem('ea_tickets_v13')) || [];
 
 let selectedTrip = null;
 let currentFloor = 1;
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function saveState() {
   try {
-    localStorage.setItem('ea_client_trips_v12', JSON.stringify(clientTrips));
+    localStorage.setItem('ea_client_trips_v13', JSON.stringify(clientTrips));
   } catch (e) {
     console.error("Fallo al guardar estado", e);
   }
@@ -225,7 +225,7 @@ function renderClientTrips(tripsList) {
     let offerBadge = '';
 
     if (t.isOffer) {
-      finalSeatPrice = basePriceForDisplay * 0.70; // 30% descuento
+      finalSeatPrice = basePriceForDisplay * 0.70; 
       priceHtml = `<span class="text-xs line-through text-slate-400 mr-1">${formatPrice(basePriceForDisplay)}</span> ${formatPrice(finalSeatPrice)}`;
       offerBadge = `<span class="bg-amber-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded ml-1"><i class="fa-solid fa-bolt"></i> -30% OFF</span>`;
     } else {
@@ -383,7 +383,7 @@ function selectSeat(seatNum, floorNum, price, locationType) {
 
 function handleSeatConfirmation() {
   closeModal('seat-modal');
-  let totalPrice = selectedSeatPrice + 5.00; // + tasa
+  let totalPrice = selectedSeatPrice + 5.00; 
   
   const fechaIdaFormateada = new Date(selectedTrip.departureTime).toLocaleDateString('es-PE', {day:'2-digit', month:'short'});
   document.getElementById('checkout-ida-summary').textContent = `Ida (${fechaIdaFormateada}) - Asiento ${selectedSeatNumber} (${formatPrice(selectedSeatPrice)})`;
@@ -426,6 +426,8 @@ function processFinalPayment(e) {
 function openCorporateModal() { document.getElementById('corporate-modal').classList.remove('hidden'); }
 function handleCorporateSubmit(e) { e.preventDefault(); closeModal('corporate-modal'); alert("¡Solicitud corporativa enviada con éxito!"); }
 function openMyTripsModal() { document.getElementById('search-dni').value = ''; document.getElementById('found-tickets-container').classList.add('hidden'); document.getElementById('mytrips-modal').classList.remove('hidden'); }
+function openQaModal() { document.getElementById('qa-modal').classList.remove('hidden'); }
+
 function findMyTickets() {
   const dni = document.getElementById('search-dni').value.trim();
   const container = document.getElementById('found-tickets-container');
@@ -433,4 +435,5 @@ function findMyTickets() {
   container.innerHTML = results.length === 0 ? `<p class="text-rose-600 text-xs font-bold text-center">No hay boletos.</p>` : results.map(t => `<div class="bg-blue-50 p-2 rounded text-xs"><b>${t.code}</b> - ${t.ida} (${t.name})</div>`).join('');
   container.classList.remove('hidden');
 }
+
 function closeModal(id) { document.getElementById(id).classList.add('hidden'); }

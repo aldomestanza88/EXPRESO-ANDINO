@@ -260,6 +260,66 @@
     </div>
   </div>
 
+  <!-- MODAL: CASOS DE PRUEBA QA - ADMIN (NUEVO) -->
+  <div id="qa-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-2xl w-full max-w-4xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center shrink-0">
+        <h4 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-clipboard-check text-blue-400"></i> Casos de Prueba - HU03, HU04, HU05: Registro de buses (Administrador)</h4>
+        <button onclick="closeModal('qa-modal')" class="text-slate-400 text-xl">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-2.5 rounded-l-lg">ID</th>
+              <th class="p-2.5">HU · Escenario</th>
+              <th class="p-2.5">Caso de prueba</th>
+              <th class="p-2.5">Datos de prueba[cite: 8]</th>
+              <th class="p-2.5 rounded-r-lg">Resultado esperado[cite: 8]</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr class="hover:bg-slate-50">
+              <td class="p-2.5 font-bold text-blue-600">CP-A01</td>
+              <td class="p-2.5 font-semibold">HU03 · EG1</td>
+              <td class="p-2.5">Registro de un bus válido[cite: 8]</td>
+              <td class="p-2.5 text-slate-600">ACJK-853 · Servicio Clásico · 40 asientos[cite: 8]</td>
+              <td class="p-2.5 text-emerald-700 font-medium">El bus aparece en la flota como «Operativo» con 40 asientos.[cite: 8]</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-2.5 font-bold text-blue-600">CP-A02</td>
+              <td class="p-2.5 font-semibold">HU03 · EG2</td>
+              <td class="p-2.5">Asignar el bus a un viaje[cite: 8]</td>
+              <td class="p-2.5 text-slate-600">AND-501 (40 asientos)[cite: 8]</td>
+              <td class="p-2.5 text-emerald-700 font-medium">El viaje toma la capacidad máxima del bus (RN02).[cite: 8]</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-2.5 font-bold text-blue-600">CP-A03</td>
+              <td class="p-2.5 font-semibold">HU04 · EG1</td>
+              <td class="p-2.5">Bus disponible, sin cruce[cite: 8]</td>
+              <td class="p-2.5 text-slate-600">Bus sin viajes en el rango elegido[cite: 8]</td>
+              <td class="p-2.5 text-emerald-700 font-medium">Muestra «Bus Disponible» y habilita «Guardar Itinerario».[cite: 8]</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-2.5 font-bold text-blue-600">CP-A04</td>
+              <td class="p-2.5 font-semibold">HU04 · EG2</td>
+              <td class="p-2.5">Conflicto de horario[cite: 8]</td>
+              <td class="p-2.5 text-slate-600">AND-501 con TRIP-101 de 08:00 a 16:00[cite: 8]</td>
+              <td class="p-2.5 text-rose-700 font-medium">Muestra «Conflicto de Horario Detectado» y bloquea «Guardar Itinerario».[cite: 8]</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-2.5 font-bold text-blue-600">CP-A05</td>
+              <td class="p-2.5 font-semibold">HU05 · EG1</td>
+              <td class="p-2.5">Habilitar la venta al guardar[cite: 8]</td>
+              <td class="p-2.5 text-slate-600">Casilla «Habilitar venta» marcada[cite: 8]</td>
+              <td class="p-2.5 text-emerald-700 font-medium">El viaje queda «En Venta» y se publica su mapa de asientos.[cite: 8]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER CORPORATIVO -->
   <footer class="bg-slate-900 text-slate-400 py-10 mt-auto border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -295,15 +355,13 @@
       </div>
 
       <div>
-        <h4 class="text-white font-bold text-sm mb-4">Pago Seguro</h4>
-        <div class="flex gap-3 text-2xl text-slate-500 mb-4">
-          <i class="fa-brands fa-cc-visa hover:text-white transition-colors"></i>
-          <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors"></i>
-          <i class="fa-brands fa-paypal hover:text-white transition-colors"></i>
-        </div>
+        <h4 class="text-white font-bold text-sm mb-4">Panel QA & Evaluadores</h4>
+        <button onclick="openQaModal()" class="w-full mb-3 py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-2 shadow-sm">
+          <i class="fa-solid fa-table-list"></i> Ver Casos de Prueba (Admin)
+        </button>
         <div class="flex items-center gap-2 text-[10px] bg-slate-800 p-2 rounded border border-slate-700">
           <i class="fa-solid fa-shield-halved text-emerald-500 text-base"></i>
-          <span>Sitio protegido con encriptación SSL 256-bits. Certificado PCI DSS.</span>
+          <span>Sitio protegido con encriptación SSL 256-bits.</span>
         </div>
       </div>
     </div>
