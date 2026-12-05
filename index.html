@@ -25,23 +25,24 @@
       </div>
       
       <div class="flex items-center gap-3">
-        <!-- Selector de Moneda -->
         <select id="currency-selector" onchange="changeCurrency()" class="bg-slate-800 text-slate-200 text-xs font-bold px-2.5 py-2 rounded-lg border border-slate-700 outline-none cursor-pointer">
           <option value="PEN">S/ PEN</option>
           <option value="USD">$ USD</option>
         </select>
 
-        <!-- Selector de Idioma -->
         <select id="lang-selector" onchange="changeLanguage()" class="bg-slate-800 text-slate-200 text-xs font-bold px-2.5 py-2 rounded-lg border border-slate-700 outline-none cursor-pointer">
           <option value="es">🇪🇸 ES</option>
           <option value="en">🇺🇸 EN</option>
         </select>
 
-        <!-- Botón Corporativo -->
         <button onclick="openCorporateModal()" class="hidden md:flex items-center gap-2 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 px-3.5 py-2 rounded-lg transition-colors shadow-sm">
           <i class="fa-solid fa-briefcase"></i> <span id="i-btn-corp">Corporativo</span>
         </button>
-        <!-- Botón Mis Viajes -->
+
+        <button onclick="openTrackingModal()" class="hidden sm:flex items-center gap-2 text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-400 px-3.5 py-2 rounded-lg transition-colors border border-slate-700">
+          <i class="fa-solid fa-location-dot"></i> <span>Estado de mi Bus</span>
+        </button>
+
         <button onclick="openMyTripsModal()" class="flex items-center gap-2 text-xs font-bold bg-slate-800 hover:bg-slate-700 text-blue-300 px-3.5 py-2 rounded-lg transition-colors border border-slate-700">
           <i class="fa-solid fa-ticket"></i> <span id="i-btn-trips">Mis Viajes</span>
         </button>
@@ -49,7 +50,7 @@
     </div>
   </header>
 
-  <!-- BANNER Y PESTAÑAS -->
+  <!-- BANNER Y BUSCADOR -->
   <section class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white py-10 px-6 shadow-inner">
     <div class="max-w-6xl mx-auto space-y-6">
       
@@ -125,80 +126,337 @@
     </div>
   </section>
 
-  <!-- RESULTADOS -->
-  <main class="max-w-6xl mx-auto px-6 py-8 flex-1 w-full space-y-6">
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-6xl mx-auto px-6 py-8 flex-1 w-full space-y-8">
+    
+    <!-- DESTINOS POPULARES -->
+    <section class="space-y-3">
+      <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+        <i class="fa-solid fa-map-location-dot text-blue-600"></i> Destinos Populares
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div onclick="quickSelectDestination('Lima', 'Huaraz')" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between cursor-pointer hover:border-blue-500 hover:shadow-md transition-all group">
+          <div>
+            <span class="text-[10px] font-bold text-blue-600 uppercase">Desde Lima</span>
+            <h4 class="font-black text-slate-800 text-base group-hover:text-blue-700">Huaraz</h4>
+            <p class="text-xs text-slate-500">Desde <b class="text-slate-800">S/ 60.00</b></p>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-mountain-sun"></i>
+          </div>
+        </div>
+        <div onclick="quickSelectDestination('Lima', 'Huancayo')" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between cursor-pointer hover:border-blue-500 hover:shadow-md transition-all group">
+          <div>
+            <span class="text-[10px] font-bold text-amber-600 uppercase">Oferta -30%</span>
+            <h4 class="font-black text-slate-800 text-base group-hover:text-blue-700">Huancayo</h4>
+            <p class="text-xs text-slate-500">Desde <b class="text-slate-800">S/ 35.00</b></p>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-tree"></i>
+          </div>
+        </div>
+        <div onclick="quickSelectDestination('Cusco', 'Lima')" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between cursor-pointer hover:border-blue-500 hover:shadow-md transition-all group">
+          <div>
+            <span class="text-[10px] font-bold text-emerald-600 uppercase">Desde Cusco</span>
+            <h4 class="font-black text-slate-800 text-base group-hover:text-blue-700">Lima</h4>
+            <p class="text-xs text-slate-500">Desde <b class="text-slate-800">S/ 84.00</b></p>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-landmark"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE FILTROS Y ORDENAMIENTO -->
     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-2 text-xs font-bold text-slate-600 uppercase" id="i-res-title">
         <i class="fa-solid fa-list-check text-blue-600"></i> Catálogo de Viajes
       </div>
-      <span id="trips-count-badge" class="text-xs bg-blue-50 text-blue-700 font-bold px-3 py-1 rounded-full border border-blue-200">
-        Buscando salidas...
-      </span>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <select id="filter-service" onchange="applyFiltersAndSort()" class="bg-slate-50 border border-slate-200 text-xs font-semibold rounded-lg px-3 py-1.5 outline-none">
+          <option value="all">Todos los servicios</option>
+          <option value="Crucero VIP">Crucero VIP (160°)</option>
+          <option value="Doble Piso Mixto">Doble Piso Mixto</option>
+          <option value="Crucero Suite">Crucero Suite</option>
+        </select>
+
+        <select id="filter-time" onchange="applyFiltersAndSort()" class="bg-slate-50 border border-slate-200 text-xs font-semibold rounded-lg px-3 py-1.5 outline-none">
+          <option value="all">Cualquier horario</option>
+          <option value="morning">Mañana (06:00 - 12:00)</option>
+          <option value="afternoon">Tarde (12:00 - 18:00)</option>
+          <option value="night">Noche (18:00 - 06:00)</option>
+        </select>
+
+        <select id="sort-trips" onchange="applyFiltersAndSort()" class="bg-slate-50 border border-slate-200 text-xs font-semibold rounded-lg px-3 py-1.5 outline-none">
+          <option value="default">Ordenar: Recomendados</option>
+          <option value="price-asc">Menor precio</option>
+          <option value="price-desc">Mayor precio</option>
+          <option value="time-asc">Salida más temprana</option>
+        </select>
+
+        <span id="trips-count-badge" class="text-xs bg-blue-50 text-blue-700 font-bold px-3 py-1 rounded-full border border-blue-200">
+          Buscando salidas...
+        </span>
+      </div>
     </div>
 
     <div id="trips-container" class="space-y-5"></div>
   </main>
 
-  <!-- MODAL: ASIENTOS -->
+  <!-- MODAL: ASIENTOS ESTILO CRUZ DEL SUR (SELECCIÓN MÚLTIPLE) -->
   <div id="seat-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-white rounded-2xl w-full max-w-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="bg-white rounded-2xl w-full max-w-5xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+      
       <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center shrink-0">
         <div>
-          <h4 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-chair text-emerald-400"></i> <span id="i-mod-seats">Selección de Asientos</span></h4>
+          <h4 class="font-bold text-base flex items-center gap-2">
+            <i class="fa-solid fa-chair text-emerald-400"></i> <span id="i-mod-seats">Selección de Asientos</span>
+          </h4>
           <p id="modal-trip-summary" class="text-xs text-slate-300 mt-0.5">--</p>
         </div>
         <button onclick="closeModal('seat-modal')" class="text-slate-400 hover:text-white text-xl">&times;</button>
       </div>
 
-      <div class="p-6 overflow-y-auto flex-1 space-y-5">
-        <div class="flex border-b border-slate-200 gap-4" id="floor-tabs-container">
-          <button id="tab-floor-1" onclick="switchFloor(1)" class="pb-2.5 px-3 text-sm font-bold border-b-2 border-blue-600 text-blue-600 transition-all">Piso 1 (VIP)</button>
-          <button id="tab-floor-2" onclick="switchFloor(2)" class="pb-2.5 px-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-700 transition-all">Segundo Piso</button>
+      <div class="p-6 overflow-y-auto flex-1 space-y-5 bg-slate-50/50">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="inline-flex bg-white p-1 rounded-full border border-slate-200 shadow-sm" id="floor-tabs-container">
+            <button id="tab-floor-1" onclick="switchFloor(1)" class="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition-all">
+              Piso 1 - 160°
+            </button>
+            <button id="tab-floor-2" onclick="switchFloor(2)" class="px-4 py-1.5 rounded-full text-xs font-bold text-slate-500 hover:text-slate-800 transition-all">
+              Piso 2 - 140°
+            </button>
+          </div>
+
+          <div id="seat-price-legend" class="flex flex-wrap items-center gap-4 text-[11px]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded bg-amber-100 border border-amber-400 inline-block"></span>
+              <div><b class="text-slate-800 block leading-none" id="leg-reg1">S/ 60</b><span class="text-[9px] text-slate-400 uppercase">Regular</span></div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded bg-emerald-100 border border-emerald-400 inline-block"></span>
+              <div><b class="text-slate-800 block leading-none" id="leg-reg2">S/ 70</b><span class="text-[9px] text-slate-400 uppercase">Panorámico</span></div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded bg-purple-100 border border-purple-400 inline-block"></span>
+              <div><b class="text-slate-800 block leading-none" id="leg-vip1">S/ 75</b><span class="text-[9px] text-slate-400 uppercase">VIP 160°</span></div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded bg-slate-200 border border-slate-300 inline-block"></span>
+              <div><b class="text-slate-500 block leading-none">Ocupado</b><span class="text-[9px] text-slate-400 uppercase">No disp.</span></div>
+            </div>
+          </div>
         </div>
 
-        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 max-w-lg mx-auto">
-          <div class="text-center pb-3 border-b border-slate-200 mb-4 text-xs font-bold uppercase"><i class="fa-solid fa-dharmachakra"></i> Cabina</div>
-          <div id="seat-layout-grid" class="bus-aisle-grid"></div>
-        </div>
-      </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <div class="lg:col-span-2 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4 overflow-x-auto">
+            <div class="flex flex-col justify-between items-center h-full min-h-[200px] pr-4 border-r border-dashed border-slate-200 text-slate-400 shrink-0 py-2">
+              <i class="fa-solid fa-stairs text-lg" title="Escalera"></i>
+              <i class="fa-solid fa-restroom text-lg" title="Servicios Higiénicos"></i>
+              <svg class="w-6 h-6 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" title="Conductor">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="2" />
+                <path d="M12 14v7" />
+                <path d="M10 12H3.5" />
+                <path d="M14 12h6.5" />
+              </svg>
+            </div>
+            <div id="seat-layout-grid" class="flex-1"></div>
+          </div>
 
-      <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center shrink-0">
-        <div>
-          <span id="selected-seat-label" class="font-bold text-blue-600 text-base">Ninguno</span>
-          <span id="selected-seat-location" class="text-xs text-slate-500 ml-1"></span>
-          <span id="selected-seat-price" class="text-xs font-bold text-slate-700 ml-2"></span>
+          <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h5 class="font-bold text-slate-800 text-sm">Asientos (Máx. 4)</h5>
+                <span id="seat-count-pill" class="text-[11px] font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">0 / 4</span>
+              </div>
+              <div id="seat-summary-list" class="py-4 space-y-2 max-h-44 overflow-y-auto text-xs">
+                <p class="text-slate-400 text-center py-6 font-semibold">Elige al menos 1 asiento</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 border-t border-slate-100 pt-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-slate-500">Total estimado</span>
+                <span id="selected-seat-price" class="text-xl font-black text-slate-900">S/ 0.00</span>
+              </div>
+              <button id="btn-proceed-passenger" disabled onclick="handleSeatConfirmation()" class="w-full py-3.5 bg-slate-900 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-sm font-bold rounded-full shadow-md transition-all">
+                <span id="i-btn-confseat">Continuar</span>
+              </button>
+              <p class="text-[10px] text-slate-400 text-center">*Operación exonerada de IGV según ley.</p>
+            </div>
+          </div>
         </div>
-        <button id="btn-proceed-passenger" disabled onclick="handleSeatConfirmation()" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white text-sm font-bold rounded-xl shadow-md transition-all">
-          <span id="i-btn-confseat">Confirmar Asiento</span> &rarr;
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CHECKOUT -->
+  <!-- MODAL: CHECKOUT MEJORADO -->
   <div id="checkout-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
-      <div class="p-6 space-y-4">
-        <h4 class="font-bold text-slate-800 text-base flex items-center gap-2"><i class="fa-solid fa-lock text-emerald-600"></i> <span id="i-mod-checkout">Checkout Seguro</span></h4>
-        <div class="space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <div class="flex justify-between"><span id="i-chk-seat">Pasaje:</span> <b id="checkout-ida-summary">--</b></div>
+    <div class="bg-white rounded-2xl w-full max-w-xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center shrink-0">
+        <h4 class="font-bold text-base flex items-center gap-2">
+          <i class="fa-solid fa-lock text-emerald-400"></i> <span id="i-mod-checkout">Checkout Seguro</span>
+        </h4>
+        <div class="flex items-center gap-3">
+          <span id="checkout-timer" class="text-xs font-mono font-bold bg-amber-500 text-slate-950 px-2.5 py-1 rounded-lg">
+            <i class="fa-regular fa-clock"></i> 10:00
+          </span>
+          <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+        </div>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div class="space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div class="flex justify-between"><span id="i-chk-seat">Pasaje(s):</span> <b id="checkout-ida-summary">--</b></div>
           <div id="checkout-vuelta-container" class="flex justify-between hidden text-blue-700 border-t pt-1"><span>Retorno:</span> <b id="checkout-vuelta-summary">--</b></div>
-          <div class="flex justify-between text-sm text-slate-900 font-bold pt-1.5 border-t mt-1"><span id="i-chk-total">Total a Cobrar:</span> <b id="checkout-total-final">S/ 0.00</b></div>
+          <div class="flex justify-between"><span>IGV (Transporte Terrestre):</span> <b id="checkout-fee">Exonerado (S/ 0.00)</b></div>
+          <div class="flex justify-between text-sm text-slate-900 font-bold pt-1.5 border-t mt-1">
+            <span id="i-chk-total">Total a Cobrar:</span> <b id="checkout-total-final" class="text-emerald-700">S/ 0.00</b>
+          </div>
         </div>
 
-        <form onsubmit="processFinalPayment(event)" class="space-y-3 pt-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" id="i-lbl-dni">DNI Pasajero</label>
-            <input type="text" id="p-dni" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        <form onsubmit="processFinalPayment(event)" class="space-y-4">
+          <div id="passengers-forms-container" class="space-y-3"></div>
+
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700 uppercase">Comprobante Electrónico</span>
+              <div class="flex gap-4 text-xs font-bold">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="doc_type" value="boleta" checked onchange="toggleInvoiceFields()" class="text-blue-600"> Boleta
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="doc_type" value="factura" onchange="toggleInvoiceFields()" class="text-blue-600"> Factura
+                </label>
+              </div>
+            </div>
+            <div id="invoice-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">RUC (11 dígitos)</label>
+                <input type="text" id="inv-ruc" maxlength="11" placeholder="20512345678" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Razón Social</label>
+                <input type="text" id="inv-razon" placeholder="Empresa S.A.C." class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white">
+              </div>
+            </div>
           </div>
+
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" id="i-lbl-name">Nombres Completos</label>
-            <input type="text" id="p-name" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+            <label class="block text-xs font-bold text-slate-700 mb-2 uppercase">Método de Pago</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectPaymentMethod('card')" id="pay-tab-card" class="py-2 px-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center gap-1.5">
+                <i class="fa-regular fa-credit-card"></i> Tarjeta
+              </button>
+              <button type="button" onclick="selectPaymentMethod('yape')" id="pay-tab-yape" class="py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-50">
+                <i class="fa-solid fa-qrcode text-purple-600"></i> Yape / Plin
+              </button>
+              <button type="button" onclick="selectPaymentMethod('cip')" id="pay-tab-cip" class="py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-50">
+                <i class="fa-solid fa-building-columns text-amber-600"></i> PagoEfectivo
+              </button>
+            </div>
           </div>
-          <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition-all" id="i-btn-pay">
-            Pagar y Emitir Boleto
+
+          <div id="pay-panel-card" class="space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Número de Tarjeta</label>
+              <input type="text" id="card-number" maxlength="19" placeholder="4557 8800 1234 5678" oninput="formatCardNumber(this)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono bg-white">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Vencimiento (MM/AA)</label>
+                <input type="text" id="card-exp" maxlength="5" placeholder="12/28" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">CVV</label>
+                <input type="password" id="card-cvv" maxlength="4" placeholder="123" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono bg-white">
+              </div>
+            </div>
+          </div>
+
+          <div id="pay-panel-yape" class="hidden space-y-3 bg-purple-50 p-4 rounded-xl border border-purple-200 text-center">
+            <p class="text-xs font-bold text-purple-900">Escanea el QR o yapea al <span class="font-mono bg-white px-2 py-0.5 rounded border">987 654 321</span></p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=YAPE-EXPRESO-ANDINO" alt="QR Yape" class="mx-auto rounded-lg border-2 border-purple-300 bg-white p-1">
+            <div>
+              <label class="block text-[11px] font-bold text-purple-900 mb-1">Código de aprobación (6 dígitos)</label>
+              <input type="text" id="yape-code" maxlength="6" placeholder="123456" class="w-40 mx-auto text-center border border-purple-300 rounded-lg px-3 py-1.5 text-sm font-mono bg-white">
+            </div>
+          </div>
+
+          <div id="pay-panel-cip" class="hidden space-y-2 bg-amber-50 p-4 rounded-xl border border-amber-200 text-center">
+            <p class="text-xs text-amber-900 font-semibold">Se generará un código CIP válido por 2 horas para pagar en agentes BCP, BBVA, Interbank o Tambo.</p>
+            <div class="text-lg font-black font-mono text-slate-900 bg-white py-2 rounded-lg border border-amber-300" id="cip-preview">CIP: 84920145</div>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-[11px] text-slate-600 cursor-pointer bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <input type="checkbox" id="chk-terms" required class="mt-0.5 w-4 h-4 text-blue-600 rounded">
+            <span>
+              Acepto los <button type="button" onclick="openTermsModal()" class="text-blue-600 font-bold underline">Términos y Condiciones</button>, la Política de Equipaje (máx. 20 kg) y declaro conocer los requisitos de embarque SUTRAN.
+            </span>
+          </label>
+
+          <button type="submit" id="btn-submit-payment" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-circle"></i> <span id="i-btn-pay">Pagar y Emitir Boleto</span>
           </button>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TÉRMINOS Y NORMATIVA SUTRAN -->
+  <div id="terms-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[60] flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center">
+        <h4 class="font-bold text-sm"><i class="fa-solid fa-scale-balanced text-amber-400"></i> Políticas de Viaje y SUTRAN</h4>
+        <button onclick="closeModal('terms-modal')" class="text-slate-400 text-xl">&times;</button>
+      </div>
+      <div class="p-6 space-y-3 text-xs text-slate-600 leading-relaxed">
+        <p><b>1. Embarque:</b> Presentarse 30 minutos antes de la salida con DNI físico o Pasaporte vigente.</p>
+        <p><b>2. Equipaje:</b> Derecho a 20 kg en bodega sin costo adicional + 1 bolso de mano.</p>
+        <p><b>3. Menores de edad (SUTRAN):</b> Todo menor que viaje sin sus padres debe presentar autorización notarial de viaje.</p>
+        <p><b>4. Reprogramaciones y Devoluciones:</b> Permitidas hasta 4 horas antes de la salida del bus.</p>
+      </div>
+      <div class="p-4 bg-slate-50 border-t text-right">
+        <button onclick="closeModal('terms-modal')" class="px-4 py-2 bg-slate-900 text-white font-bold rounded-lg text-xs">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BOLETO DIGITAL (BOARDING PASS) -->
+  <div id="ticket-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div id="printable-ticket" class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-blue-400 font-bold">Boleto Electrónico</span>
+          <h4 class="font-black text-lg">EXPRESO ANDINO</h4>
+        </div>
+        <span id="tkt-code" class="font-mono text-xs bg-emerald-500 text-slate-950 font-black px-2.5 py-1 rounded-lg">TKT-00000</span>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <div class="border-b pb-3 space-y-1.5" id="tkt-passengers-list"></div>
+        <div class="flex justify-between border-b pb-3">
+          <div><span class="text-slate-400 block">Ruta</span><b id="tkt-route" class="text-sm text-blue-700">--</b></div>
+          <div class="text-right"><span class="text-slate-400 block">Comprobante</span><b id="tkt-doc" class="text-xs text-slate-800">--</b></div>
+        </div>
+        <div class="flex justify-between border-b pb-3">
+          <div><span class="text-slate-400 block">Método de Pago</span><b id="tkt-method" class="text-slate-800 uppercase">--</b></div>
+          <div class="text-right"><span class="text-slate-400 block">Total Pagado</span><b id="tkt-total" class="text-emerald-700 font-bold">--</b></div>
+        </div>
+        <div class="text-center pt-2">
+          <img id="tkt-qr" src="" alt="QR Embarque" class="mx-auto w-28 h-28 border p-1 rounded-lg">
+          <p class="text-[10px] text-slate-400 mt-1">Presenta este QR al abordar el bus.</p>
+        </div>
+      </div>
+      <div class="p-4 bg-slate-50 border-t flex gap-2 no-print">
+        <button onclick="window.print()" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-print"></i> Imprimir / PDF
+        </button>
+        <button onclick="closeModal('ticket-modal'); resetSearch();" class="flex-1 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs">
+          Cerrar
+        </button>
       </div>
     </div>
   </div>
@@ -245,77 +503,44 @@
     </div>
   </div>
 
-  <!-- MODAL: MIS VIAJES -->
+  <!-- MODAL: MIS VIAJES MEJORADO -->
   <div id="mytrips-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh]">
       <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center">
-        <h4 class="font-bold text-base"><i class="fa-solid fa-ticket text-blue-400"></i> Buscar Boleto</h4>
+        <h4 class="font-bold text-base"><i class="fa-solid fa-ticket text-blue-400"></i> Mis Viajes / Reprogramar</h4>
         <button onclick="closeModal('mytrips-modal')" class="text-slate-400 text-xl">&times;</button>
       </div>
-      <div class="p-6 space-y-4">
-        <input type="text" id="search-dni" placeholder="Número de DNI" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-center font-bold">
-        <button onclick="findMyTickets()" class="w-full py-2.5 bg-slate-800 text-white font-bold rounded-xl text-sm hover:bg-slate-700">Buscar</button>
-        <div id="found-tickets-container" class="mt-4 space-y-2 hidden"></div>
+      <div class="p-6 space-y-4 overflow-y-auto">
+        <div class="flex gap-2">
+          <input type="text" id="search-dni" maxlength="8" placeholder="Ingresa tu DNI (8 dígitos)" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold">
+          <button onclick="findMyTickets()" class="px-4 py-2 bg-slate-900 text-white font-bold rounded-lg text-xs hover:bg-blue-700">Buscar</button>
+        </div>
+        <div id="found-tickets-container" class="space-y-3 hidden"></div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CASOS DE PRUEBA QA - ADMIN (NUEVO) -->
-  <div id="qa-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-white rounded-2xl w-full max-w-4xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center shrink-0">
-        <h4 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-clipboard-check text-blue-400"></i> Casos de Prueba - HU03, HU04, HU05: Registro de buses (Administrador)</h4>
-        <button onclick="closeModal('qa-modal')" class="text-slate-400 text-xl">&times;</button>
+  <!-- MODAL: ESTADO DE MI BUS (SEGUIMIENTO) -->
+  <div id="tracking-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center">
+        <h4 class="font-bold text-base flex items-center gap-2">
+          <i class="fa-solid fa-satellite-dish text-emerald-400"></i> Seguimiento de Bus en Vivo
+        </h4>
+        <button onclick="closeModal('tracking-modal')" class="text-slate-400 hover:text-white text-xl">&times;</button>
       </div>
-      <div class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
-        <table class="w-full border-collapse text-left">
-          <thead>
-            <tr class="bg-slate-900 text-white">
-              <th class="p-2.5 rounded-l-lg">ID</th>
-              <th class="p-2.5">HU · Escenario</th>
-              <th class="p-2.5">Caso de prueba</th>
-              <th class="p-2.5">Datos de prueba[cite: 8]</th>
-              <th class="p-2.5 rounded-r-lg">Resultado esperado[cite: 8]</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200">
-            <tr class="hover:bg-slate-50">
-              <td class="p-2.5 font-bold text-blue-600">CP-A01</td>
-              <td class="p-2.5 font-semibold">HU03 · EG1</td>
-              <td class="p-2.5">Registro de un bus válido[cite: 8]</td>
-              <td class="p-2.5 text-slate-600">ACJK-853 · Servicio Clásico · 40 asientos[cite: 8]</td>
-              <td class="p-2.5 text-emerald-700 font-medium">El bus aparece en la flota como «Operativo» con 40 asientos.[cite: 8]</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-2.5 font-bold text-blue-600">CP-A02</td>
-              <td class="p-2.5 font-semibold">HU03 · EG2</td>
-              <td class="p-2.5">Asignar el bus a un viaje[cite: 8]</td>
-              <td class="p-2.5 text-slate-600">AND-501 (40 asientos)[cite: 8]</td>
-              <td class="p-2.5 text-emerald-700 font-medium">El viaje toma la capacidad máxima del bus (RN02).[cite: 8]</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-2.5 font-bold text-blue-600">CP-A03</td>
-              <td class="p-2.5 font-semibold">HU04 · EG1</td>
-              <td class="p-2.5">Bus disponible, sin cruce[cite: 8]</td>
-              <td class="p-2.5 text-slate-600">Bus sin viajes en el rango elegido[cite: 8]</td>
-              <td class="p-2.5 text-emerald-700 font-medium">Muestra «Bus Disponible» y habilita «Guardar Itinerario».[cite: 8]</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-2.5 font-bold text-blue-600">CP-A04</td>
-              <td class="p-2.5 font-semibold">HU04 · EG2</td>
-              <td class="p-2.5">Conflicto de horario[cite: 8]</td>
-              <td class="p-2.5 text-slate-600">AND-501 con TRIP-101 de 08:00 a 16:00[cite: 8]</td>
-              <td class="p-2.5 text-rose-700 font-medium">Muestra «Conflicto de Horario Detectado» y bloquea «Guardar Itinerario».[cite: 8]</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-2.5 font-bold text-blue-600">CP-A05</td>
-              <td class="p-2.5 font-semibold">HU05 · EG1</td>
-              <td class="p-2.5">Habilitar la venta al guardar[cite: 8]</td>
-              <td class="p-2.5 text-slate-600">Casilla «Habilitar venta» marcada[cite: 8]</td>
-              <td class="p-2.5 text-emerald-700 font-medium">El viaje queda «En Venta» y se publica su mapa de asientos.[cite: 8]</td>
-            </tr>
-          </tbody>
-        </table>
+
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-slate-500">Ingresa tu <b>código de boleto</b> (ej. <span class="font-mono text-slate-700">TKT-12345</span>) o la <b>placa del bus</b> (ej. <span class="font-mono text-slate-700">AND-501</span>).</p>
+        
+        <div class="flex gap-2">
+          <input type="text" id="tracking-query" placeholder="Ej: AND-501 o TKT-12345" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold uppercase outline-none focus:ring-2 focus:ring-blue-600">
+          <button onclick="trackBusStatus()" class="px-4 py-2 bg-slate-900 hover:bg-blue-700 text-white font-bold rounded-lg text-xs transition-colors">
+            Rastrear
+          </button>
+        </div>
+
+        <div id="tracking-result" class="hidden pt-2"></div>
       </div>
     </div>
   </div>
@@ -338,7 +563,7 @@
         <h4 class="text-white font-bold text-sm mb-4">Atención al Cliente</h4>
         <ul class="space-y-2 text-xs">
           <li><a href="#" class="hover:text-blue-400 transition-colors">Centro de Ayuda</a></li>
-          <li><a href="#" class="hover:text-blue-400 transition-colors">Reprogramaciones</a></li>
+          <li><a href="#" onclick="openMyTripsModal()" class="hover:text-blue-400 transition-colors">Reprogramaciones</a></li>
           <li><a href="#" class="hover:text-blue-400 transition-colors">Facturación Electrónica</a></li>
           <li><a href="#" class="hover:text-blue-400 transition-colors"><i class="fa-solid fa-book text-amber-500"></i> Libro de Reclamaciones</a></li>
         </ul>
@@ -347,21 +572,23 @@
       <div>
         <h4 class="text-white font-bold text-sm mb-4">Políticas Legales</h4>
         <ul class="space-y-2 text-xs">
-          <li><a href="#" class="hover:text-blue-400 transition-colors">Términos y Condiciones</a></li>
+          <li><a href="#" onclick="openTermsModal()" class="hover:text-blue-400 transition-colors">Términos y Condiciones</a></li>
           <li><a href="#" class="hover:text-blue-400 transition-colors">Políticas de Privacidad</a></li>
           <li><a href="#" class="hover:text-blue-400 transition-colors">Contrato de Transporte</a></li>
-          <li><a href="#" class="hover:text-blue-400 transition-colors">Política de Equipaje</a></li>
+          <li><a href="#" onclick="openTermsModal()" class="hover:text-blue-400 transition-colors">Política de Equipaje</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 class="text-white font-bold text-sm mb-4">Panel QA & Evaluadores</h4>
-        <button onclick="openQaModal()" class="w-full mb-3 py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-2 shadow-sm">
-          <i class="fa-solid fa-table-list"></i> Ver Casos de Prueba (Admin)
-        </button>
-        <div class="flex items-center gap-2 text-[10px] bg-slate-800 p-2 rounded border border-slate-700">
+        <h4 class="text-white font-bold text-sm mb-4">Seguridad y Pagos</h4>
+        <div class="flex items-center gap-2 text-[10px] bg-slate-800 p-2.5 rounded-lg border border-slate-700 mb-3">
           <i class="fa-solid fa-shield-halved text-emerald-500 text-base"></i>
           <span>Sitio protegido con encriptación SSL 256-bits.</span>
+        </div>
+        <div class="flex items-center gap-2 text-slate-400 text-lg">
+          <i class="fa-brands fa-cc-visa hover:text-white transition-colors" title="Visa"></i>
+          <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors" title="Mastercard"></i>
+          <i class="fa-solid fa-qrcode hover:text-purple-400 transition-colors" title="Yape / Plin"></i>
         </div>
       </div>
     </div>
@@ -369,6 +596,11 @@
       &copy; 2026 Expreso Andino S.A.C. Todos los derechos reservados.
     </div>
   </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/51987654321?text=Hola%20Expreso%20Andino,%20necesito%20ayuda%20con%20mi%20pasaje" target="_blank" rel="noopener noreferrer" title="Atención al Cliente por WhatsApp" class="no-print fixed bottom-6 right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl transition-transform hover:scale-110">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
 
   <script src="app.js"></script>
 </body>
