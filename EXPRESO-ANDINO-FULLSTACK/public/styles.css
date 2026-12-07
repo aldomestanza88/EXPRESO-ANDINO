@@ -1,0 +1,49 @@
+/* Grilla horizontal estilo Cruz del Sur */
+.bus-horizontal-2-1 {
+  display: grid;
+  grid-template-rows: repeat(2, 46px) 22px 46px;
+  grid-auto-flow: column;
+  grid-auto-columns: 48px;
+  gap: 8px;
+}
+
+.bus-horizontal-2-2 {
+  display: grid;
+  grid-template-rows: repeat(2, 46px) 22px repeat(2, 46px);
+  grid-auto-flow: column;
+  grid-auto-columns: 46px;
+  gap: 8px;
+}
+
+/* Colores de asientos */
+.seat-cds-regular { background-color: #fef9c3; color: #854d0e; border: 1.5px solid #fde047; cursor: pointer; }
+.seat-cds-regular:hover { background-color: #fef08a; }
+
+.seat-cds-panoramic { background-color: #dcfce7; color: #166534; border: 1.5px solid #86efac; cursor: pointer; }
+.seat-cds-panoramic:hover { background-color: #bbf7d0; }
+
+.seat-cds-vip { background-color: #f3e8ff; color: #6b21a8; border: 1.5px solid #d8b4fe; cursor: pointer; }
+.seat-cds-vip:hover { background-color: #e9d5ff; }
+
+.seat-cds-sold { background-color: #e2e8f0; color: #94a3b8; border: 1.5px solid #cbd5e1; cursor: not-allowed; }
+.seat-cds-selected { background-color: #0f172a; color: #ffffff; border: 1.5px solid #0f172a; transform: scale(1.06); }
+
+@keyframes slideInToast {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast-enter { animation: slideInToast 0.22s ease-out forwards; }
+
+@media print {
+  body * { visibility: hidden; }
+  #printable-ticket, #printable-ticket * { visibility: visible; }
+  #printable-ticket {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+    border: none;
+  }
+  .no-print { display: none !important; }
+}

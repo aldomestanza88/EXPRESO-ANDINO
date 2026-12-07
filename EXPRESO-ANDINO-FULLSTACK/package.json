@@ -1,0 +1,14 @@
+{
+  "name": "expreso-andino",
+  "version": "2.0.0",
+  "description": "Portal de pasajes interprovinciales Expreso Andino con panel de administración y base de datos SQLite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}
